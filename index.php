@@ -16,24 +16,25 @@ $footer = render("components/footer");
 </head>
 
 <body>
+    <div class="snowflakes">
+        <div class="snowflake">☆</div> 
+        <div class="snowflake">⛤</div> 
+        <div class="snowflake">✧</div> 
+        <div class="snowflake">☆</div> 
+        <div class="snowflake">⛤</div> 
+        <div class="snowflake">✧</div> 
+        <div class="snowflake">☆</div> 
+        <div class="snowflake">✧</div> 
+        <div class="snowflake">☆</div> 
+        <div class="snowflake">✧</div> 
+        <div class="snowflake">☆</div> 
+    </div>
+
     <header>
         <?= $header; ?>
     </header>
     
     <main>
-        <div class="snowflakes">
-            <div class="snowflake">☆</div> 
-            <div class="snowflake">⛤</div> 
-            <div class="snowflake">✧</div> 
-            <div class="snowflake">☆</div> 
-            <div class="snowflake">⛤</div> 
-            <div class="snowflake">✧</div> 
-            <div class="snowflake">☆</div> 
-            <div class="snowflake">✧</div> 
-            <div class="snowflake">☆</div> 
-            <div class="snowflake">✧</div> 
-            <div class="snowflake">☆</div> 
-        </div>
         <?= $home; ?>
     </main>
 

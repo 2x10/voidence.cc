@@ -1,57 +1,29 @@
 @use "variables.scss" as *;
 
-body
-{
+* {
     padding: 0;
     margin: 0;
     font-family: Century Gothic, CenturyGothic, AppleGothic, sans-serif; 
+}
+
+body {
     background-color: #070707
 }
 
-main h1 
-{
-    font-size: 53px;
-    -webkit-text-stroke-width: 3px;
-    -webkit-text-stroke-color: rgba(0, 0, 0, 0.863);
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.425);
-    color: #fff;
+button, a, .tooltip {
+    transition: 0.3s ease;
 }
 
-button, a
-{
-    transition: background-color 0.3s ease;
-}
-
-a   
-{
+a {
     text-decoration: none;
     color: var(--main)
-}   
-
-main
-{
-    display: grid;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
 }
 
-main section
-{
-    padding-bottom: 40px;
-    padding-top: 40px;
-    border-bottom: 1px solid var(--main);
-    border-top: 1px solid var(--main) 
-}
-
-.pfp
-{
-    margin: 0 auto;
-    border-radius: 100%;
-    width: 6rem;
-    height: auto;
-    border: 1px solid #FFF;
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    max-width: 80%:
 }
 
 header {
@@ -86,81 +58,123 @@ header h1 {
     text-shadow: 0 0 20px rgba(45, 46, 87, 0.8);
 }
 
+.pfp
+{
+    margin: 0 auto;
+    border-radius: 100%;
+    width: 6rem;
+    height: auto;
+    border: 1px solid #FFF;
+}
+
+
 @keyframes gradient {
     0%   { background-position: 0% center; }
     100% { background-position: 200% center; }
 }
 
-nav
-{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    max-width: 80%:
+main {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 
 }
 
-main nav div
-{
-    margin-bottom: 40px;
+main h1 {
+    font-size: 53px;
+    -webkit-text-stroke-width: 3px;
+    -webkit-text-stroke-color: rgba(0, 0, 0, 0.863);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.425);
+    color: #fff;
+}
+
+main section {
+    padding-bottom: 40px;
+    padding-top: 40px;
+    border-bottom: 1px solid var(--main);
+    border-top: 1px solid var(--main) 
+}
+
+
+.pagenav {
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.button, .tooltip {
+    color: var(--main);
     z-index: 1;
     display: flex;
+
     border: 1px solid var(--main);
     border-radius: 10px;
-    overflow: hidden;
     background-color: #000;
     height: 40px;
     width: fit-content;
 }
 
-main nav div a
-{
+.button a {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 15px;
 }
 
-main nav div a.left
-{
-    min-width: 100px;
+.button a.left {
     border-right: 1px solid var(--main)
 }
 
-main nav div a:hover 
-{
+.tooltip {
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    position: absolute;
+
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+
+
+    border-radius: 0;
+    border-style: dashed;
+    visibility: hidden;
+    opacity: 0;
+
+    z-index: 100;
+    text-align: center;
+}
+
+.button:hover .tooltip{
+    visibility: visible;
+    opacity: 1;
+}
+
+.button a:hover {
     background-color: #232323;
 }
 
 
-main nav div img 
-{
+.pagenav img {
     width: 20px;
     height: 20px;
 }
 
-main nav div p 
+.pagenav p 
 {
     font-size: 12px;
     margin: 0;
 }
 
 
-main nav div.indev, main nav div.indev *, main nav div.indev a.left{  border-color: var(--indev); color: var(--indev); }
-main nav div.service, main nav div.service *, main nav div.service a.left{  border-color: var(--service); color: var(--service); }
+.pagenav div.indev, .pagenav div.indev * { border-color: var(--indev); color: var(--indev); }
+.pagenav div.service, .pagenav div.service * { border-color: var(--service); color: var(--service); }
 
-
-footer 
-{
+footer {
     padding-top: 40px;
     display: flex;
     justify-content: center; 
     align-items: center;          
-}
-
-footer nav
-{
-    gap: 15px;    
 }
 
 footer a
@@ -179,14 +193,12 @@ footer a:hover
     background-color: #FFFFFF15;
 }
 
-footer div
-{
+footer nav div {
     background-color: var(--main);
     width: 1px;
 }
 
-footer img
-{
+footer nav img {
     opacity: .47;
     height: 20px;
     width: auto;
