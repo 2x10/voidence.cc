@@ -1,0 +1,271 @@
+@use "variables.scss" as *;
+
+body
+{
+    padding: 0;
+    margin: 0;
+    font-family: Century Gothic, CenturyGothic, AppleGothic, sans-serif; 
+    background-color: #070707
+}
+
+main h1 
+{
+    font-size: 53px;
+    -webkit-text-stroke-width: 3px;
+    -webkit-text-stroke-color: rgba(0, 0, 0, 0.863);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.425);
+    color: #fff;
+}
+
+button, a
+{
+    transition: background-color 0.3s ease;
+}
+
+a   
+{
+    text-decoration: none;
+    color: var(--main)
+}   
+
+main
+{
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+}
+
+main section
+{
+    padding-bottom: 40px;
+    padding-top: 40px;
+    border-bottom: 1px solid var(--main);
+    border-top: 1px solid var(--main) 
+}
+
+.pfp
+{
+    margin: 0 auto;
+    border-radius: 100%;
+    width: 6rem;
+    height: auto;
+    border: 1px solid #FFF;
+}
+
+header {
+    padding-top: 20px;
+    padding-bottom: 40px;
+    text-align: center
+}
+
+
+header h1 {
+    margin: 0;
+    padding-top: 20px;
+    z-index: 1;
+    -webkit-text-stroke-width: 3px;
+    -webkit-text-stroke-color: rgba(0, 0, 0, 0.863);
+    font-size: 4rem;
+    letter-spacing: -2px;
+
+    background-image: linear-gradient(
+        90deg,
+        #1100ff,
+        #df5eff,
+        #1100ff
+    );
+
+    background-size: 200% auto; /* wide enough for seamless loop */
+    background-clip: text;
+    -webkit-background-clip: text; /* Safari fix */
+    -webkit-text-fill-color: transparent;
+
+    animation: gradient 5s linear infinite;
+    text-shadow: 0 0 20px rgba(45, 46, 87, 0.8);
+}
+
+@keyframes gradient {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+nav
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 80%:
+
+}
+
+main nav div
+{
+    margin-bottom: 40px;
+    z-index: 1;
+    display: flex;
+    border: 1px solid var(--main);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #000;
+    height: 40px;
+    width: fit-content;
+}
+
+main nav div a
+{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+}
+
+main nav div a.left
+{
+    min-width: 100px;
+    border-right: 1px solid var(--main)
+}
+
+main nav div a:hover 
+{
+    background-color: #232323;
+}
+
+
+main nav div img 
+{
+    width: 20px;
+    height: 20px;
+}
+
+main nav div p 
+{
+    font-size: 12px;
+    margin: 0;
+}
+
+
+main nav div.indev, main nav div.indev *, main nav div.indev a.left{  border-color: var(--indev); color: var(--indev); }
+main nav div.service, main nav div.service *, main nav div.service a.left{  border-color: var(--service); color: var(--service); }
+
+
+footer 
+{
+    padding-top: 40px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;          
+}
+
+footer nav
+{
+    gap: 15px;    
+}
+
+footer a
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius:20px;
+    height:40px;
+    color: var(--main);
+}
+
+footer a:hover
+{
+    background-color: #FFFFFF15;
+}
+
+footer div
+{
+    background-color: var(--main);
+    width: 1px;
+}
+
+footer img
+{
+    opacity: .47;
+    height: 20px;
+    width: auto;
+}
+
+@-webkit-keyframes snowflakes-fall 
+{
+    0% {
+        top:-10%
+    } 100% {
+        top:100%
+    }
+}
+
+@-webkit-keyframes snowflakes-shake 
+{ 
+    0% { 
+        -webkit-transform:translateX(0px);
+        transform:translateX(0px)
+    } 50% {
+        -webkit-transform:translateX(80px);
+        transform:translateX(80px)
+    } 100% {
+        -webkit-transform:translateX(0px);
+        transform:translateX(0px)
+    }
+}
+
+@keyframes snowflakes-fall 
+{ 
+    0% { 
+        top:-10%
+    } 100% {
+        top:100%
+    }
+}
+@keyframes snowflakes-shake 
+{ 
+    0% {
+        transform:translateX(0px)
+    } 50% {
+        transform:translateX(80px)
+    } 100% { 
+        transform:translateX(0px)
+    }
+}
+
+.snowflake 
+{
+    filter: blur(.1px);
+    opacity: 20%;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 6px rgb(0, 0, 0);
+
+    position:fixed;
+    top:-10%;
+    z-index:0;
+    cursor:default;
+    -webkit-animation-name: snowflakes-fall, snowflakes-shake;
+    -webkit-animation-duration: 10s, 4s;
+    -webkit-animation-timing-function: linear, ease-in-out;
+    -webkit-animation-iteration-count: infinite, infinite; 
+    -webkit-animation-play-state: running, running;
+    animation-name: snowflakes-fall, snowflakes-shake; 
+    animation-duration: 10s, 2.2s;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-play-state: running, running
+}
+.snowflake:nth-of-type(0){left:5%;-webkit-animation-delay:0s,0s;animation-delay:0s,0s}
+.snowflake:nth-of-type(1){left:10%;-webkit-animation-delay:1s,1s;animation-delay:1s,1s}
+.snowflake:nth-of-type(2){left:20%;-webkit-animation-delay:6s,.5s;animation-delay: 6s,.5s}
+.snowflake:nth-of-type(3){left:30%;-webkit-animation-delay:4s,2s;animation-delay:4s,2s}
+.snowflake:nth-of-type(4){left:45%;-webkit-animation-delay:2s,2s;animation-delay:2s,2s}
+.snowflake:nth-of-type(5){left:50%;-webkit-animation-delay:8s,3s;animation-delay:8s,3s}
+.snowflake:nth-of-type(6){left:60%;-webkit-animation-delay:6s,2s;animation-delay:6s,2s}
+.snowflake:nth-of-type(7){left:70%;-webkit-animation-delay:2.5s,1s;animation-delay:2.5s,1s}
+.snowflake:nth-of-type(8){left:85%;-webkit-animation-delay:1s,0s;animation-delay:1s,0s}
+.snowflake:nth-of-type(9){left:80%;-webkit-animation-delay:3s,1.5s;animation-delay:3s,1.5s}
+.snowflake:nth-of-type(10){left:90%;-webkit-animation-delay:4s,2s;animation-delay:4s,2s}
+.snowflake:nth-of-type(11){left:95%;-webkit-animation-delay:2s,2s;animation-delay:2s,2s}
