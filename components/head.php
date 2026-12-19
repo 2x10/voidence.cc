@@ -8,5 +8,5 @@
 <link rel="stylesheet" href="assets/style/background.css">
 <link rel="stylesheet" href="assets/style/style.css">
 
-<link rel="icon" type="image/x-icon" href="assets/image/lain.jpeg">
+<link rel="icon" type="image/x-icon" href="assets/image/favicon.ico">
 
